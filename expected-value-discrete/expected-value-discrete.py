@@ -1,15 +1,9 @@
 import numpy as np
 
-def expected_value_discrete(x, p):
+def expected_value_discrete(x: list, p: list) -> float:
     """
-    Returns: float expected value
+    Returns the expected value as a Python float.
     """
-    x = np.asarray(x, dtype = float)
-    p = np.asarray(p, dtype = float)
-    if x.shape != p.shape:
-        raise ValueError("x and p must be in the same shape")
-    if abs(p.sum() - 1.0) > 1e-6:   
-        raise ValueError("probablities must have sum to 1")
-    expected_value =  float(np.sum(x * p))
-    return expected_value
+    # Write code here
+    return float(sum(x * p for x, p in zip(x, p)))
     pass
